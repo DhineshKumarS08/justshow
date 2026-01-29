@@ -26,25 +26,23 @@ const seedTheatres = async () => {
     await mongoose.connect(process.env.MONGO_URL);
     console.log("Connected to MongoDB for seeding...");
 
-    let movies = await Movie.find();
+    // Clear existing data
+    console.log("Clearing old data...");
+    await Theatre.deleteMany({});
+    await Screen.deleteMany({});
+    await Show.deleteMany({});
+    console.log("Old data cleared.");
+
+    // Refresh list of movies
+    movies = await Movie.find();
     if (movies.length === 0) {
       console.log("No movies found! Please import some movies via Admin dashboard first.");
     }
-
-    // Patch original languages for diversity
-    const languages = ["Hindi", "English", "Tamil", "Telugu", "Malayalam"];
-    for (const movie of movies) {
-        // If we just renamed the field in schema, old data might still have 'language' but no 'originalLanguage'
-        // Let's ensure originalLanguage is set.
-        if (!movie.originalLanguage || movie.originalLanguage === "Hindi") { 
-            movie.originalLanguage = languages[Math.floor(Math.random() * languages.length)];
-            // If the schema changed, 'language' field might be stripped on save if strict, but let's just save.
-            await movie.save();
-        }
-    }
     
-    // Refresh list
-    movies = await Movie.find();
+    // We can skip the language patching if we assume movies are already correct or we don't want to touch them here.
+    // But if we want to keep it, we can. The original code was patching languages on every run.
+    const languages = ["Hindi", "English", "Tamil", "Telugu", "Malayalam"];
+
 
     console.log(`Found ${movies.length} movies.`);
 

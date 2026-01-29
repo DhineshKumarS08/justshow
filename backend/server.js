@@ -1,5 +1,8 @@
 const express = require("express");
 const cors = require("cors");
+
+
+
 require("dotenv").config();
 const connectDB = require("./config/db");
 
@@ -22,6 +25,8 @@ app.use("/api/screens", require("./routes/screenRoutes"));
 app.use("/api/shows", require("./routes/showRoutes"));
 app.use("/api/bookings", require("./routes/bookingRoutes")); 
 
+ 
+
 // test route
 app.get("/", (req, res) => {
   res.send("JustShow backend is running");
@@ -32,4 +37,9 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 
 // connect database
-connectDB();
+// connect database
+connectDB().then(() => {
+  // Check and seed data if needed
+  const { checkAndSeed } = require("./utils/seeder");
+  checkAndSeed();
+});

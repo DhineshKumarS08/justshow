@@ -1,0 +1,21 @@
+# Node / MERN
+node_modules/
+client/node_modules/
+server/node_modules/
+client/build/
+server/build/
+
+# Env
+.env
+.env.*
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

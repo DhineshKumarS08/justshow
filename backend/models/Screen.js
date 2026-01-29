@@ -18,7 +18,7 @@ const screenSchema = new mongoose.Schema(
     },
     type: {
       type: String,
-      default: "Standard" // IMAX, 4DX, Standard
+      default: "Standard" 
     }
   },
   { timestamps: true }
